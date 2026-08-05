@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Pre-game · The pieces you'll be using</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ tokens ============ */
+:root{
+  --bg:#f4f4f6;
+  --surface:#ffffff;
+  --surface-2:#fafafb;
+  --ink:#131316;
+  --ink-2:#3a3a40;
+  --muted:#7a7a82;
+  --line:rgba(0,0,0,.085);
+  --line-strong:rgba(0,0,0,.16);
+  --accent:#5b3df5;
+  --accent-ink:#ffffff;
+  --accent-soft:rgba(91,61,245,.10);
+  --accent-band:rgba(91,61,245,.06);
+  --code-bg:#f1f1f4;
+  --code-ink:#26262b;
+  --shadow:0 1px 2px rgba(0,0,0,.05), 0 8px 28px -12px rgba(0,0,0,.14);
+  --shadow-lift:0 2px 6px rgba(0,0,0,.06), 0 22px 50px -18px rgba(0,0,0,.22);
+  --ease:cubic-bezier(.32,.72,0,1);          /* travel */
+  --spring:cubic-bezier(.34,1.28,.44,1);      /* entrances, gentle overshoot */
+}
+html[data-theme="dark"]{
+  --bg:#08080a;
+  --surface:#141418;
+  --surface-2:#1b1b20;
+  --ink:#f3f3f5;
+  --ink-2:#c9c9cf;
+  --muted:#8e8e97;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.18);
+  --accent:#a78bfa;
+  --accent-ink:#15121f;
+  --accent-soft:rgba(167,139,250,.15);
+  --accent-band:rgba(167,139,250,.08);
+  --code-bg:#1c1c21;
+  --code-ink:#e6e6ea;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -14px rgba(0,0,0,.8);
+  --shadow-lift:0 2px 8px rgba(0,0,0,.55), 0 26px 60px -20px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  font-size:17px;line-height:1.55;letter-spacing:-.011em;
+  -webkit-font-smoothing:antialiased;
+  transition:background .5s var(--ease), color .5s var(--ease);
+}
+#rail{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--accent);z-index:60;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+
+header.hero{padding:120px 0 72px;}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 20px;}
+h1{font-size:clamp(38px,7vw,60px);font-weight:600;letter-spacing:-.035em;line-height:1.04;margin:0 0 22px;}
+.hero p{font-size:19px;color:var(--muted);max-width:46ch;margin:0;letter-spacing:-.014em;}
+
+/* ============ card ============ */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:34px 32px 30px;margin-bottom:22px;box-shadow:var(--shadow);
+  transition:background .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease);
+}
+.card-top{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;}
+.idx{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);letter-spacing:.06em;}
+h2{font-size:26px;font-weight:600;letter-spacing:-.028em;margin:0;line-height:1.15;}
+.lede{color:var(--ink-2);margin:0 0 18px;max-width:52ch;}
+
+.scenario{
+  background:var(--accent-band);border-radius:14px;padding:16px 18px;margin:0 0 24px;
+  font-size:15.5px;color:var(--ink-2);letter-spacing:-.009em;
+  transition:background .5s var(--ease);
+}
+.scenario span{
+  display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:7px;
+}
+
+/* ============ stage ============ */
+.stage{
+  position:relative;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:16px;padding:34px 22px 20px;margin-bottom:16px;overflow:hidden;
+  transition:background .5s var(--ease),border-color .5s var(--ease);
+}
+.cells{position:relative;display:flex;gap:10px;justify-content:center;align-items:center;min-height:64px;}
+.cells.as-grid{flex-direction:column;gap:10px;}
+.row{display:flex;gap:10px;align-items:center;}
+.rowlab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);width:60px;text-align:right;padding-right:6px;letter-spacing:.04em;}
+.collabs{display:flex;gap:10px;align-items:center;}
+.collab{width:58px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);letter-spacing:.04em;}
+.cells.has-ix{padding-bottom:22px;}
+
+.cell{
+  position:relative;z-index:2;width:58px;height:52px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:11px;
+  font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:500;
+  opacity:0;transform:translateY(12px) scale(.92);
+  transition:opacity .46s var(--spring),transform .46s var(--spring),color .3s var(--ease),border-color .4s var(--ease),background .4s var(--ease);
+}
+.cell.in{opacity:1;transform:none;}
+.cell.hot{color:var(--accent);font-weight:600;transform:translateY(-3px);}
+.cell.done{background:var(--accent-band);border-color:transparent;}
+.cell .ix{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;font-style:normal;color:var(--muted);letter-spacing:.04em;}
+
+/* travelling indicator */
+.ph{
+  position:absolute;left:0;top:0;z-index:3;border-radius:12px;pointer-events:none;
+  border:2px solid var(--accent);background:var(--accent-soft);
+  box-shadow:0 12px 26px -14px var(--accent);
+  opacity:0;transition:opacity .3s var(--ease);
+}
+.ph.moving{transition:transform .40s var(--ease),width .40s var(--ease),height .40s var(--ease),opacity .3s var(--ease);}
+.ph.on{opacity:1;}
+
+/* row band (outer loop) */
+.band{
+  position:absolute;left:0;top:0;z-index:1;border-radius:13px;pointer-events:none;
+  background:var(--accent-band);opacity:0;
+}
+.band.moving{transition:transform .48s var(--ease),width .48s var(--ease),height .48s var(--ease),opacity .35s var(--ease);}
+.band.on{opacity:1;}
+
+/* champion marker */
+.crown{
+  position:absolute;left:0;top:0;z-index:4;pointer-events:none;
+  font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--accent);color:var(--accent-ink);padding:3px 8px;border-radius:99px;
+  opacity:0;white-space:nowrap;
+}
+.crown.moving{transition:transform .46s var(--spring),opacity .3s var(--ease);}
+.crown.on{opacity:1;}
+
+/* flying value */
+.ghost{
+  position:absolute;left:0;top:0;z-index:5;pointer-events:none;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--accent);
+  transition:transform .6s var(--ease),opacity .6s var(--ease);
+}
+
+.readout{display:flex;gap:10px;align-items:baseline;justify-content:center;margin-top:28px;opacity:0;transform:translateY(8px);transition:opacity .45s var(--spring),transform .45s var(--spring);}
+.readout.on{opacity:1;transform:none;}
+.readout .rl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.readout .rv{font-family:"IBM Plex Mono",monospace;font-size:29px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:transform .3s var(--spring);}
+.readout .rv.bump{transform:scale(1.09);}
+
+.caption{text-align:center;font-size:14.5px;color:var(--muted);margin:26px 0 0;min-height:22px;letter-spacing:-.008em;}
+.caption code{background:none;padding:0;color:var(--accent);font-weight:500;}
+
+/* beats scenes */
+.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;min-height:74px;}
+.piece{opacity:0;transform:translateY(12px) scale(.95);transition:opacity .5s var(--spring),transform .5s var(--spring),background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);}
+.piece.on{opacity:1;transform:none;}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:13.5px;padding:9px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);}
+.chip.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.arrow{color:var(--muted);font-size:18px;}
+.mbox{font-family:"IBM Plex Mono",monospace;font-size:13.5px;padding:16px 20px;border-radius:13px;border:1px dashed var(--line-strong);background:var(--surface);text-align:center;}
+.mbox small,.blueprint small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+.blueprint{font-family:"IBM Plex Mono",monospace;font-size:13px;border:1px dashed var(--line-strong);border-radius:13px;padding:14px 18px;text-align:center;}
+
+.checklist{max-width:340px;margin:0 auto;}
+.check{display:flex;align-items:center;gap:12px;padding:9px 0;font-family:"IBM Plex Mono",monospace;font-size:13px;border-bottom:1px solid var(--line);opacity:0;transform:translateX(-10px);transition:opacity .45s var(--spring),transform .45s var(--spring);}
+.check.on{opacity:1;transform:none;}
+.dot{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--line-strong);flex:0 0 17px;position:relative;transition:background .35s var(--spring),border-color .35s var(--spring),transform .35s var(--spring);}
+.check.on .dot{background:var(--accent);border-color:var(--accent);transform:scale(1.08);}
+.check.on .dot::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid var(--accent-ink);border-width:0 1.7px 1.7px 0;transform:rotate(45deg);}
+
+.mathline{font-family:"IBM Plex Mono",monospace;font-size:17px;text-align:center;padding:11px 0;opacity:0;transform:translateY(10px);transition:opacity .5s var(--spring),transform .5s var(--spring);}
+.mathline.on{opacity:1;transform:none;}
+.mathline .lost{color:var(--muted);position:relative;}
+.mathline.on .lost::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.5px;background:var(--muted);transform:scaleX(0);transform-origin:0 50%;animation:strike .55s .4s var(--ease) forwards;}
+@keyframes strike{to{transform:scaleX(1);}}
+.mathline .keep{color:var(--accent);font-weight:600;}
+.mathline small{display:block;font-family:"Inter Tight",sans-serif;font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:0;}
+
+/* ============ controls + code ============ */
+.replay{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.11em;text-transform:uppercase;
+  background:none;border:1px solid var(--line-strong);color:var(--muted);
+  padding:8px 15px;border-radius:99px;cursor:pointer;margin-bottom:20px;
+  transition:color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--spring);
+}
+.replay:hover{color:var(--ink);border-color:var(--ink);}
+.replay:active{transform:scale(.95);}
+.replay:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+pre{background:var(--code-bg);color:var(--code-ink);font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.7;padding:18px 20px;border-radius:14px;margin:0 0 16px;overflow-x:auto;white-space:pre;transition:background .5s var(--ease),color .5s var(--ease);}
+pre .cm{color:var(--muted);}
+code{font-family:"IBM Plex Mono",monospace;font-size:.87em;background:var(--code-bg);padding:2px 6px;border-radius:6px;}
+.use{display:flex;gap:10px;font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin:0;}
+.use b{color:var(--ink);font-weight:500;flex:0 0 auto;}
+
+/* ============ theme toggle ============ */
+#theme{
+  position:fixed;right:22px;bottom:22px;z-index:70;width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow-lift);
+  transition:background .5s var(--ease),border-color .5s var(--ease),transform .4s var(--spring);
+}
+#theme:hover{transform:translateY(-2px);}
+#theme:active{transform:scale(.93);}
+#theme:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+#theme svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;position:absolute;transition:opacity .4s var(--ease),transform .55s var(--spring);}
+#theme .moon{opacity:0;transform:rotate(-70deg) scale(.6);}
+html[data-theme="dark"] #theme .sun{opacity:0;transform:rotate(70deg) scale(.6);}
+html[data-theme="dark"] #theme .moon{opacity:1;transform:none;}
+
+.rv-in{opacity:0;transform:translateY(20px);}
+.rv-in.seen{opacity:1;transform:none;transition:opacity .75s var(--ease),transform .75s var(--ease);}
+
+footer{padding:60px 0 120px;color:var(--muted);font-size:15px;text-align:center;}
+footer b{color:var(--ink);font-weight:600;}
+
+@media (max-width:600px){
+  header.hero{padding:80px 0 48px;}
+  .card{padding:26px 20px 24px;border-radius:18px;}
+  .stage{padding:28px 12px 16px;}
+  .cell{width:48px;height:46px;font-size:13.5px;}
+  .rowlab{width:44px;font-size:9.5px;}
+  .collab{width:48px;font-size:9.5px;}
+  body{font-size:16px;}
+  .cells{gap:8px;}
+  .row,.collabs{gap:8px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+  .rv-in{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="rail"></div>
+
+<button id="theme" aria-label="Switch to dark mode" aria-pressed="false" type="button">
+  <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5"/></svg>
+  <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+</button>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Pre-game · 20 minutes</p>
+    <h1>The pieces you'll be using.</h1>
+    <p>Ten small ideas. Watch each one move, read the two lines of code, then go write the question. No memorising — just get a picture in your head of what's actually happening.</p>
+  </header>
+
+  <!-- 01 -->
+  <article class="card rv-in" data-scene="array">
+    <div class="card-top"><span class="idx">01</span><h2>Single array</h2></div>
+    <p class="lede">One box holding a straight line of values, all the same type. Each slot has a number, and the numbering starts at <b>0</b>, not 1.</p>
+    <p class="scenario"><span>In real life</span>Your weather app shows a temperature for every hour of today — 24 readings, same kind of thing, in a fixed order. Tap the 3pm one and it doesn't search through all of them; it jumps straight to slot 15. That's an array.</p>
+    <div class="stage"><div class="cells has-ix"></div><p class="caption"></p></div>
+    <button class="replay" type="button">Replay</button>
+<pre>int[] marks = {12, 8, 25, 3, 17};
+
+marks[2]        <span class="cm">// 25  — the third slot</span>
+marks.length    <span class="cm">// 5   — how many slots</span></pre>
+    <p class="use"><b>You'll use it for:</b> the row of column headings in the report.</p>
+  </article>
+
+  <!-- 02 -->
+  <article class="card rv-in" data-scene="grid2d">
+    <div class="card-top"><span class="idx">02</span><h2>Two-dimensional array</h2></div>
+    <p class="lede">The same idea, but a grid instead of a line. Rows going down, columns going across. Whenever a question shows you a table, this is what it's asking for.</p>
+    <p class="scenario"><span>In real life</span>A class register: names down the side, weeks across the top, a mark in every block. To point at one mark you need two numbers — which student, which week. One number alone tells you nothing.</p>
+    <div class="stage"><div class="cells"></div><p class="caption"></p></div>
+    <button class="replay" type="button">Replay</button>
+<pre>int[][] sales = {
+    {420, 380, 510},   <span class="cm">// row 0</span>
+    {350, 400, 460}    <span class="cm">// row 1</span>
+};
+
+sales[1][2]           <span class="cm">// 460 — row first, column second</span>
+sales.length          <span class="cm">// 2   — how many rows</span>
+sales[0].length       <span class="cm">// 3   — how many columns</span></pre>
+    <p class="use"><b>You'll use it for:</b> holding the whole sales table.</p>
+  </article>
+
+  <!-- 03 -->
+  <article class="card rv-in" data-scene="forloop">
+    <div class="card-top"><span class="idx">03</span><h2>The for loop</h2></div>
+    <p class="lede">A counter that starts somewhere, stops somewhere, and steps up each time round. You use it on arrays because you already know exactly how many slots there are.</p>
+    <p class="scenario"><span>In real life</span>A shop needs to SMS 200 customers about a sale. Nobody writes the message 200 times — they write it once and say "send this to each number on the list, then stop." The list length decides how many times it runs, not you.</p>
+    <div class="stage"><div class="cells has-ix"></div><div class="readout"><span class="rl">i</span><span class="rv">0</span></div><p class="caption"></p></div>
+    <button class="replay" type="button">Replay</button>
+<pre>for (int i = 0; i &lt; marks.length; i++) {
+    System.out.println(marks[i]);
+}
+<span class="cm">//   start      keep going while     step up</span></pre>
+    <p class="use"><b>You'll use it for:</b> everything. This is the workhorse.</p>
+  </article>
+
+  <!-- 04 -->
+  <article class="card rv-in" data-scene="nested">
+    <div class="card-top"><span class="idx">04</span><h2>Nested loops</h2></div>
+    <p class="lede">A loop inside a loop. The outer one picks a row and waits; the inner one runs all the way across that row before the outer one moves down.</p>
+    <p class="scenario"><span>In real life</span>Marking a full class register. You take one student and go across every week of theirs before you even look at the next student. Finish the row, then step down. Doing it the other way round would have you jumping all over the page.</p>
+    <div class="stage"><div class="cells"></div><p class="caption"></p></div>
+    <button class="replay" type="button">Replay</button>
+<pre>for (int row = 0; row &lt; sales.length; row++) {
+    for (int col = 0; col &lt; sales[row].length; col++) {
+        System.out.print(sales[row][col]);
+    }
+}</pre>
+    <p class="use"><b>You'll use it for:</b> every single calculation in this question.</p>
+  </article>
+
+  <!-- 05 -->
+  <article class="card rv-in" data-scene="total">
+    <div class="card-top"><span class="idx">05</span><h2>Running total</h2></div>
+    <p class="lede">A variable that starts at zero and grows as the loop passes each value. The trick is that it lives <b>outside</b> the loop — put it inside and it resets to zero every time round.</p>
+    <p class="scenario"><span>In real life</span>Standing at the till at Shoprite. The screen starts at R0 and climbs with every item scanned. It doesn't go back to zero between items — that's the whole point of it. Your total variable works exactly the same way.</p>
+    <div class="stage"><div class="cells"></div><div class="readout"><span class="rl">total</span><span class="rv">0</span></div><p class="caption"></p></div>
+    <button class="replay" type="button">Replay</button>
+<pre>int total = 0;                       <span class="cm">// outside the loops</span>
+for (int row = 0; ... ) {
+    for (int col = 0; ... ) {
+        total = total + sales[row][col];
+    }
+}
+return total;</pre>
+    <p class="use"><b>You'll use it for:</b> the total — and the average is just that total shared out.</p>
+  </article>
+
+  <!-- 06 -->
+  <article class="card rv-in" data-scene="minmax">
+    <div class="card-top"><span class="idx">06</span><h2>Highest and lowest</h2></div>
+    <p class="lede">Crown the first value as champion, then walk the rest. Anything bigger takes the crown. At the end, whoever is wearing it wins.</p>
+    <p class="scenario"><span>In real life</span>High jump at sports day. The first jumper's height goes up on the board as the one to beat. Clear it and your name replaces theirs; miss and the board doesn't change. Nobody re-measures every jump at the end — the board already knows.</p>
+    <div class="stage"><div class="cells"></div><div class="readout"><span class="rl">max</span><span class="rv">–</span></div><p class="caption"></p></div>
+    <button class="replay" type="button">Replay</button>
+<pre>int max = sales[0][0];               <span class="cm">// first value is champion</span>
+...
+    if (sales[row][col] &gt; max) {
+        max = sales[row][col];       <span class="cm">// new champion</span>
+    }
+...
+return max;                          <span class="cm">// flip &gt; to &lt; for min</span></pre>
+    <p class="use"><b>You'll use it for:</b> highest and lowest sale — same code, one flipped sign.</p>
+  </article>
+
+  <!-- 07 -->
+  <article class="card rv-in" data-scene="beats" data-cap0="Watch what Java does with the leftovers.">
+    <div class="card-top"><span class="idx">07</span><h2>Whole numbers and decimals</h2></div>
+    <p class="lede">Divide an <code>int</code> by an <code>int</code> and Java throws the decimals in the bin. It doesn't round — it just drops them. If you want them back, you have to ask.</p>
+    <p class="scenario"><span>In real life</span>Splitting a R2200 restaurant bill six ways. Java's answer is R366 each, and the 67 cents per person quietly disappears — R4 short at the table. Fine when you're counting people, a disaster when you're calculating an average.</p>
+    <div class="stage">
+      <div class="mathline piece" data-beat="550" data-cap="Both sides are whole numbers, so the answer is forced to be one too.">2200 / 6 = 366<span class="lost">.666…</span></div>
+      <div class="mathline piece" data-beat="1500" data-cap="Cast one side to double and the decimals survive."><span class="keep">(double)</span> 2200 / 6 = 366.67<small>Cast to double — decimals kept</small></div>
+      <p class="caption"></p>
+    </div>
+    <button class="replay" type="button">Replay</button>
+<pre>int total = 2200;
+int count = 6;
+
+total / count            <span class="cm">// 366     wrong</span>
+(double) total / count   <span class="cm">// 366.67  right</span></pre>
+    <p class="use"><b>You'll use it for:</b> the average. Forget the cast and you quietly lose marks.</p>
+  </article>
+
+  <!-- 08 -->
+  <article class="card rv-in" data-scene="beats" data-cap0="A method is a machine: something goes in, something comes out.">
+    <div class="card-top"><span class="idx">08</span><h2>Methods</h2></div>
+    <p class="lede">A named block of code that takes something in, does one job, and hands an answer back. One method, one job — that's why the question asks for <b>separate</b> methods.</p>
+    <p class="scenario"><span>In real life</span>The card machine at a shop. You hand it an amount, it does whatever it does inside, and it hands you back a slip. You've never once needed to know how it works — you just use it, twenty times a day, without rebuilding it each time.</p>
+    <div class="stage">
+      <div class="flow">
+        <span class="chip piece" data-beat="450" data-cap="You hand it the array…">sales</span>
+        <span class="arrow piece" data-beat="280">→</span>
+        <span class="mbox piece" data-beat="280" data-cap="…it loops and adds up, all hidden inside."><small>method</small>TotalCups()</span>
+        <span class="arrow piece" data-beat="900">→</span>
+        <span class="chip accent piece" data-beat="280" data-cap="…and <code>return</code> hands the answer back out.">2520</span>
+      </div>
+      <p class="caption"></p>
+    </div>
+    <button class="replay" type="button">Replay</button>
+<pre>public int TotalCups(int[][] sales) {   <span class="cm">// in: an array</span>
+    ...
+    return total;                      <span class="cm">// out: an int</span>
+}</pre>
+    <p class="use"><b>You'll use it for:</b> all four calculations, one method each.</p>
+  </article>
+
+  <!-- 09 -->
+  <article class="card rv-in" data-scene="beats" data-cap0="An interface is a to-do list your class has to finish.">
+    <div class="card-top"><span class="idx">09</span><h2>Interfaces</h2></div>
+    <p class="lede">A list of methods a class promises to have. It says <b>what</b> must exist, never how it works — you fill in the how. Miss one and the class refuses to compile.</p>
+    <p class="scenario"><span>In real life</span>The driver's licence test sheet. It doesn't teach you to drive; it lists what you must be able to do — parallel park, three-point turn, hill start. How you pull it off is your business. Miss one item and you don't pass, no matter how good the rest was.</p>
+    <div class="stage">
+      <div class="checklist">
+        <div class="check piece" data-beat="520" data-cap="TotalCups — written."><span class="dot"></span>TotalCups()</div>
+        <div class="check piece" data-beat="520" data-cap="AverageCups — written."><span class="dot"></span>AverageCups()</div>
+        <div class="check piece" data-beat="520" data-cap="MaxCups — written."><span class="dot"></span>MaxCups()</div>
+        <div class="check piece" data-beat="520" data-cap="All four done — now it compiles."><span class="dot"></span>MinCups()</div>
+      </div>
+      <p class="caption"></p>
+    </div>
+    <button class="replay" type="button">Replay</button>
+<pre>public interface ICupSales {
+    int TotalCups(int[][] cupSales);   <span class="cm">// no body, just a semicolon</span>
+}
+
+public class CupSales implements ICupSales {
+    @Override
+    public int TotalCups(int[][] cupSales) { ... }   <span class="cm">// the how</span>
+}</pre>
+    <p class="use"><b>You'll use it for:</b> Q.1.2 — the interface is handed to you, copy it exactly.</p>
+  </article>
+
+  <!-- 10 -->
+  <article class="card rv-in" data-scene="beats" data-cap0="A class is the plan. An object is the thing you actually use.">
+    <div class="card-top"><span class="idx">10</span><h2>Objects</h2></div>
+    <p class="lede">A class on its own is just a drawing. <code>new</code> builds you a real one, and the name you give it is how you talk to it afterwards.</p>
+    <p class="scenario"><span>In real life</span>The IKEA instruction booklet versus the desk. The booklet is one plan sitting in a drawer; every desk built from it is a separate real thing. You can't put your laptop on the instructions.</p>
+    <div class="stage">
+      <div class="flow">
+        <span class="blueprint piece" data-beat="450" data-cap="The class is only a plan sitting in a file."><small>class</small>CupSales</span>
+        <span class="arrow piece" data-beat="800">→</span>
+        <span class="chip piece" data-beat="280" data-cap="<code>new</code> builds one you can actually use.">new CupSales()</span>
+        <span class="arrow piece" data-beat="800">→</span>
+        <span class="chip accent piece" data-beat="280" data-cap="Now <code>report</code> can run any method inside it.">report</span>
+      </div>
+      <p class="caption"></p>
+    </div>
+    <button class="replay" type="button">Replay</button>
+<pre>CupSales report = new CupSales();
+
+report.TotalCups(cupSales);   <span class="cm">// now you can call its methods</span></pre>
+    <p class="use"><b>You'll use it for:</b> one line in <code>main</code>, right before you print the report.</p>
+  </article>
+
+  <footer><p>That's the whole toolkit. <b>Now go build it.</b></p></footer>
+</div>
+
+<script>
+(function () {
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ms = function (n) { return RM ? 0 : n; };
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement, tbtn = document.getElementById('theme');
+  tbtn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    tbtn.setAttribute('aria-pressed', String(!dark));
+    tbtn.setAttribute('aria-label', dark ? 'Switch to dark mode' : 'Switch to light mode');
+  });
+
+  /* ---------- scroll rail ---------- */
+  var rail = document.getElementById('rail'), ticking = false;
+  function railUpdate() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    rail.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(railUpdate); }
+  }, { passive: true });
+  railUpdate();
+
+  /* ---------- geometry ---------- */
+  function boxIn(el, root) {
+    var x = 0, y = 0, n = el;
+    while (n && n !== root) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight };
+  }
+  function layer(host, cls) {
+    var el = host.querySelector('.' + cls);
+    if (!el) { el = document.createElement('div'); el.className = cls; host.appendChild(el); }
+    el.classList.remove('on', 'moving');
+    el.style.transform = 'translate3d(0,0,0)';
+    el.style.width = ''; el.style.height = '';
+    return el;
+  }
+  /* first placement is instant, later ones travel */
+  function put(el, host, target, pad, dy) {
+    var b = boxIn(target, host);
+    pad = pad || 0;
+    el.style.width = (b.w + pad * 2) + 'px';
+    el.style.height = (b.h + pad * 2) + 'px';
+    el.style.transform = 'translate3d(' + (b.x - pad) + 'px,' + (b.y - pad + (dy || 0)) + 'px,0)';
+    el.classList.add('on');
+    if (!el.dataset.placed) {
+      el.dataset.placed = '1';
+      void el.offsetWidth;
+      el.classList.add('moving');
+    }
+  }
+  function putCentred(el, host, target, dy) {
+    var b = boxIn(target, host);
+    el.classList.add('on');
+    if (!el.dataset.placed) { el.dataset.placed = '1'; }
+    var x = b.x + b.w / 2 - el.offsetWidth / 2;
+    el.style.transform = 'translate3d(' + x + 'px,' + (b.y + (dy || 0)) + 'px,0)';
+    void el.offsetWidth;
+    el.classList.add('moving');
+  }
+
+  /* ---------- numbers ---------- */
+  function roll(el, to, dur) {
+    var from = Number(el.dataset.v || 0);
+    el.dataset.v = to;
+    if (RM || !dur) { el.textContent = to; return; }
+    var t0 = performance.now();
+    (function step(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function bump(el) {
+    el.classList.add('bump');
+    setTimeout(function () { el.classList.remove('bump'); }, 200);
+  }
+
+  /* ---------- builders ---------- */
+  function shell(host) {
+    host.querySelectorAll('.cell, .row, .collabs').forEach(function (n) { n.remove(); });
+    ['ph', 'band', 'crown'].forEach(function (c) {
+      var e = host.querySelector('.' + c);
+      if (e) { e.classList.remove('on', 'moving'); delete e.dataset.placed; }
+    });
+  }
+  function line(host, values, withIndex) {
+    shell(host);
+    host.classList.remove('as-grid');
+    return values.map(function (v, i) {
+      var c = document.createElement('div');
+      c.className = 'cell';
+      c.innerHTML = '<span>' + v + '</span>' + (withIndex ? '<i class="ix">' + i + '</i>' : '');
+      host.appendChild(c);
+      return c;
+    });
+  }
+  function table(host, matrix, rowLabels, colLabels) {
+    shell(host);
+    host.classList.add('as-grid');
+    if (colLabels) {
+      var head = document.createElement('div');
+      head.className = 'collabs';
+      head.innerHTML = (rowLabels ? '<span class="rowlab"></span>' : '') +
+        colLabels.map(function (l) { return '<span class="collab">' + l + '</span>'; }).join('');
+      host.appendChild(head);
+    }
+    return matrix.map(function (vals, r) {
+      var rowEl = document.createElement('div');
+      rowEl.className = 'row';
+      if (rowLabels) {
+        var l = document.createElement('span');
+        l.className = 'rowlab';
+        l.textContent = rowLabels[r];
+        rowEl.appendChild(l);
+      }
+      var cs = vals.map(function (v) {
+        var c = document.createElement('div');
+        c.className = 'cell';
+        c.innerHTML = '<span>' + v + '</span>';
+        rowEl.appendChild(c);
+        return c;
+      });
+      host.appendChild(rowEl);
+      rowEl._cells = cs;
+      cs._row = rowEl;
+      return cs;
+    });
+  }
+  function cap(card, html) { card.querySelector('.caption').innerHTML = html; }
+  function showOut(card, label) {
+    var r = card.querySelector('.readout');
+    if (!r) return null;
+    if (label) r.querySelector('.rl').textContent = label;
+    r.classList.add('on');
+    return r.querySelector('.rv');
+  }
+  function resetOut(card, label, text) {
+    var r = card.querySelector('.readout');
+    if (!r) return;
+    r.classList.remove('on');
+    if (label) r.querySelector('.rl').textContent = label;
+    var v = r.querySelector('.rv');
+    v.textContent = text; v.dataset.v = 0;
+  }
+  function fly(card, host, cell, value) {
+    if (RM) return;
+    var stage = card.querySelector('.stage');
+    var target = card.querySelector('.readout .rv');
+    var a = boxIn(cell, stage), b = boxIn(target, stage);
+    var g = document.createElement('div');
+    g.className = 'ghost';
+    g.textContent = '+' + value;
+    stage.appendChild(g);
+    g.style.transform = 'translate3d(' + (a.x + a.w / 2 - 16) + 'px,' + (a.y + a.h / 2 - 9) + 'px,0)';
+    void g.offsetWidth;
+    g.style.transform = 'translate3d(' + (b.x + b.w / 2 - 16) + 'px,' + (b.y - 4) + 'px,0) scale(.7)';
+    g.style.opacity = '0';
+    setTimeout(function () { g.remove(); }, 700);
+  }
+
+  /* ---------- scenes ---------- */
+  var scenes = {};
+
+  scenes.array = function (card) {
+    var host = card.querySelector('.cells');
+    var vals = [12, 8, 25, 3, 17];
+    var cs = line(host, vals, true);
+    cap(card, 'Five values, one line.');
+    var steps = cs.map(function (c) { return [ms(70), function () { c.classList.add('in'); }]; });
+    steps.push([ms(700), function () {
+      var ph = layer(host, 'ph');
+      put(ph, host, cs[2], 3);
+      cs[2].classList.add('hot');
+      cap(card, '<code>marks[2]</code> is 25 — slot 2, because counting starts at 0');
+    }]);
+    return steps;
+  };
+
+  scenes.grid2d = function (card) {
+    var host = card.querySelector('.cells');
+    var g = table(host, [[420, 380, 510], [350, 400, 460]], ['row 0', 'row 1'], ['col 0', 'col 1', 'col 2']);
+    cap(card, 'Rows down, columns across.');
+    var flat = [];
+    g.forEach(function (r) { r.forEach(function (c) { flat.push(c); }); });
+    var steps = flat.map(function (c) { return [ms(60), function () { c.classList.add('in'); }]; });
+    steps.push([ms(750), function () {
+      var ph = layer(host, 'ph');
+      put(ph, host, g[1][2], 3);
+      g[1][2].classList.add('hot');
+      cap(card, '<code>sales[1][2]</code> is 460 — row first, then column');
+    }]);
+    return steps;
+  };
+
+  scenes.forloop = function (card) {
+    var host = card.querySelector('.cells');
+    var vals = [12, 8, 25, 3, 17];
+    var cs = line(host, vals, true);
+    cs.forEach(function (c) { c.classList.add('in'); });
+    resetOut(card, 'i', '0');
+    cap(card, 'One counter, one step at a time.');
+    var ph;
+    var steps = [[ms(260), function () {
+      ph = layer(host, 'ph');
+      showOut(card, 'i');
+    }]];
+    cs.forEach(function (c, i) {
+      steps.push([ms(i === 0 ? 260 : 520), function () {
+        cs.forEach(function (x) { x.classList.remove('hot'); });
+        c.classList.add('hot');
+        put(ph, host, c, 3);
+        var v = card.querySelector('.readout .rv');
+        v.textContent = i; v.dataset.v = i; bump(v);
+        cap(card, '<code>i = ' + i + '</code> → reads ' + vals[i]);
+      }]);
+    });
+    steps.push([ms(560), function () {
+      cs.forEach(function (x) { x.classList.remove('hot'); x.classList.add('done'); });
+      ph.classList.remove('on');
+      var v = card.querySelector('.readout .rv');
+      v.textContent = '5'; bump(v);
+      cap(card, '<code>i</code> reaches 5, which is not less than length — the loop stops');
+    }]);
+    return steps;
+  };
+
+  scenes.nested = function (card) {
+    var host = card.querySelector('.cells');
+    var data = [[420, 380, 510], [350, 400, 460]];
+    var g = table(host, data, ['row 0', 'row 1']);
+    g.forEach(function (r) { r.forEach(function (c) { c.classList.add('in'); }); });
+    cap(card, 'Outer loop picks a row. Inner loop runs across it.');
+    var ph, band;
+    var steps = [[ms(300), function () {
+      band = layer(host, 'band');
+      ph = layer(host, 'ph');
+    }]];
+    [0, 1].forEach(function (r) {
+      steps.push([ms(r === 0 ? 200 : 520), function () {
+        put(band, host, g[r]._row, 6);
+        cap(card, '<code>row = ' + r + '</code> — outer loop picks this row and waits');
+      }]);
+      [0, 1, 2].forEach(function (c, ci) {
+        steps.push([ms(ci === 0 ? 420 : 460), function () {
+          g.forEach(function (rr) { rr.forEach(function (x) { x.classList.remove('hot'); }); });
+          g[r][c].classList.add('hot');
+          put(ph, host, g[r][c], 3);
+          cap(card, '<code>row = ' + r + '</code>, <code>col = ' + c + '</code>');
+        }]);
+      });
+      steps.push([ms(420), function () {
+        g[r].forEach(function (x) { x.classList.remove('hot'); x.classList.add('done'); });
+        cap(card, r === 0
+          ? 'Inner loop finished — now the outer loop steps down one row'
+          : 'Last row done — both loops finish together');
+      }]);
+    });
+    steps.push([ms(400), function () {
+      ph.classList.remove('on');
+      band.classList.remove('on');
+    }]);
+    return steps;
+  };
+
+  scenes.total = function (card) {
+    var host = card.querySelector('.cells');
+    var data = [[420, 380, 510], [350, 400, 460]];
+    var g = table(host, data, ['row 0', 'row 1']);
+    g.forEach(function (r) { r.forEach(function (c) { c.classList.add('in'); }); });
+    resetOut(card, 'total', '0');
+    cap(card, 'Starts at zero, outside the loops.');
+    var ph, sum = 0;
+    var steps = [[ms(280), function () { ph = layer(host, 'ph'); showOut(card, 'total'); }]];
+    [0, 1].forEach(function (r) {
+      [0, 1, 2].forEach(function (c) {
+        steps.push([ms(r === 0 && c === 0 ? 300 : 560), function () {
+          g.forEach(function (rr) { rr.forEach(function (x) { x.classList.remove('hot'); }); });
+          g[r][c].classList.add('hot');
+          put(ph, host, g[r][c], 3);
+          var before = sum;
+          sum += data[r][c];
+          fly(card, host, g[r][c], data[r][c]);
+          var v = card.querySelector('.readout .rv');
+          setTimeout(function () { roll(v, sum, 380); bump(v); }, ms(260));
+          cap(card, before + ' + ' + data[r][c] + ' = ' + sum);
+        }]);
+      });
+    });
+    steps.push([ms(620), function () {
+      g.forEach(function (rr) { rr.forEach(function (x) { x.classList.remove('hot'); x.classList.add('done'); }); });
+      ph.classList.remove('on');
+      cap(card, 'Every value visited exactly once — <code>return total</code>');
+    }]);
+    return steps;
+  };
+
+  scenes.minmax = function (card) {
+    var host = card.querySelector('.cells');
+    var data = [420, 380, 510, 350, 400, 460];
+    var cs = line(host, data, false);
+    cs.forEach(function (c) { c.classList.add('in'); });
+    resetOut(card, 'max', '–');
+    cap(card, 'Nobody is champion yet.');
+    var ph, crown, best = data[0];
+    var steps = [[ms(300), function () {
+      ph = layer(host, 'ph');
+      crown = layer(host, 'crown');
+      crown.textContent = 'best';
+      showOut(card, 'max');
+      cs[0].classList.add('hot');
+      put(ph, host, cs[0], 3);
+      putCentred(crown, host, cs[0], -26);
+      var v = card.querySelector('.readout .rv');
+      v.dataset.v = 0; roll(v, data[0], 350); bump(v);
+      cap(card, 'First value takes the crown: ' + data[0]);
+    }]];
+    for (var i = 1; i < data.length; i++) {
+      (function (i) {
+        steps.push([ms(620), function () {
+          cs.forEach(function (x) { x.classList.remove('hot'); });
+          cs[i].classList.add('hot');
+          put(ph, host, cs[i], 3);
+          if (data[i] > best) {
+            best = data[i];
+            setTimeout(function () {
+              putCentred(crown, host, cs[i], -26);
+              var v = card.querySelector('.readout .rv');
+              roll(v, best, 380); bump(v);
+            }, ms(180));
+            cap(card, data[i] + ' beats it — the crown moves');
+          } else {
+            cap(card, data[i] + ' loses to ' + best + ' — nothing changes');
+          }
+        }]);
+      })(i);
+    }
+    steps.push([ms(620), function () {
+      cs.forEach(function (x) { x.classList.remove('hot'); });
+      ph.classList.remove('on');
+      cap(card, 'Last one standing: <code>510</code>');
+    }]);
+    return steps;
+  };
+
+  scenes.beats = function (card) {
+    var pieces = [].slice.call(card.querySelectorAll('[data-beat]'));
+    pieces.forEach(function (p) { p.classList.remove('on'); });
+    cap(card, card.dataset.cap0 || '');
+    return pieces.map(function (p) {
+      return [ms(Number(p.dataset.beat) || 500), function () {
+        p.classList.add('on');
+        if (p.dataset.cap) cap(card, p.dataset.cap);
+      }];
+    });
+  };
+
+  /* ---------- runner ---------- */
+  var timers = new WeakMap();
+  function run(card) {
+    (timers.get(card) || []).forEach(clearTimeout);
+    var fn = scenes[card.dataset.scene];
+    if (!fn) return;
+    var steps = fn(card), t = 0, ids = [];
+    steps.forEach(function (s) { t += s[0]; ids.push(setTimeout(s[1], t)); });
+    timers.set(card, ids);
+  }
+
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+  cards.forEach(function (card) {
+    var btn = card.querySelector('.replay');
+    if (btn) btn.addEventListener('click', function () { run(card); });
+  });
+
+  var played = new WeakSet();
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('seen');
+        if (!played.has(e.target)) {
+          played.add(e.target);
+          setTimeout(function () { run(e.target); }, ms(340));
+        }
+      });
+    }, { threshold: 0.25, rootMargin: '0px 0px -6% 0px' });
+    cards.forEach(function (c) { io.observe(c); });
+  } else {
+    cards.forEach(function (c) { c.classList.add('seen'); run(c); });
+  }
+})();
+</script>
+</body>
+</html>
